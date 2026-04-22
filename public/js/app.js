@@ -3,9 +3,11 @@ var app = angular.module('facultyApp', []);
 /* ============================================
    API Configuration
    ============================================ */
+// For local development: http://localhost:5000
+// For production: https://your-deployed-backend.onrender.com
 const API_BASE_URL = window.location.hostname === 'localhost' 
     ? 'http://localhost:5000' 
-    : 'https://your-deployed-backend.com';
+    : 'https://faculty-status-informer.onrender.com';
 
 /* ============================================
    Main Controller (Faculty Listing Page)
