@@ -1067,18 +1067,55 @@ input:not(:checked) + .toggle-slider {
     font-size: 2rem;
   }
 
+  .page-header p {
+    font-size: 0.95rem;
+  }
+
   .login-card {
     padding: 2rem;
+    max-width: 600px;
+  }
+
+  .login-header h2 {
+    font-size: 1.8rem;
+  }
+
+  .dashboard-card {
+    padding: 1.75rem;
+    max-width: 700px;
   }
 
   .dashboard-header {
-    flex-direction: column;
-    gap: 1rem;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .dashboard-header h2 {
+    font-size: 1.6rem;
+  }
+
+  .btn-outline-danger {
+    width: auto;
+    min-width: 100px;
+    min-height: 40px;
   }
 
   .toggle-wrapper {
-    flex-direction: column;
-    gap: 1rem;
+    flex-direction: row;
+    gap: 1.5rem;
+    justify-content: center;
+  }
+
+  .toggle-switch {
+    width: 58px;
+    height: 30px;
+  }
+
+  .toggle-status {
+    font-size: 1rem;
+    min-width: 130px;
   }
 
   .faculty-table {
@@ -1117,6 +1154,25 @@ input:not(:checked) + .toggle-slider {
 
   .table-responsive {
     border-radius: var(--border-radius);
+  }
+
+  .info-row {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+  }
+
+  .form-control,
+  .input-group-text {
+    min-height: 42px;
+    font-size: 0.95rem;
+  }
+
+  .btn-primary {
+    min-height: 42px;
+    font-size: 0.95rem;
+    padding: 0.7rem 1.5rem;
   }
 }
 
@@ -1240,59 +1296,21 @@ input:not(:checked) + .toggle-slider {
     font-size: 14px;
   }
 
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
   .container-fluid {
-    padding: 0.5rem;
+    padding: 0.75rem;
   }
 
   body {
     background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    overflow-x: hidden;
   }
 
   .navbar {
     padding: 0.75rem 0;
-  }
-
-  .faculty-table {
-    font-size: 0.75rem;
-  }
-
-  .faculty-table thead th,
-  .faculty-table tbody td {
-    padding: 0.6rem 0.25rem;
-  }
-
-  .faculty-table thead th:nth-child(1),
-  .faculty-table tbody td:nth-child(1) {
-    width: 10%;
-    font-size: 0.7rem;
-  }
-
-  .faculty-table thead th:nth-child(2),
-  .faculty-table tbody td:nth-child(2) {
-    width: 32%;
-    font-size: 0.65rem;
-    word-break: break-word;
-    padding-right: 0.1rem;
-  }
-
-  .faculty-table thead th:nth-child(3),
-  .faculty-table tbody td:nth-child(3) {
-    width: 26%;
-    font-size: 0.65rem;
-    padding-left: 0.1rem;
-  }
-
-  .faculty-table thead th:nth-child(4),
-  .faculty-table tbody td:nth-child(4) {
-    width: 16%;
-    font-size: 0.65rem;
-  }
-
-  .faculty-table thead th:nth-child(5),
-  .faculty-table tbody td:nth-child(5) {
-    width: 16%;
-    font-size: 0.6rem;
-    white-space: normal;
   }
 
   .navbar-brand {
@@ -1306,16 +1324,22 @@ input:not(:checked) + .toggle-slider {
 
   .btn-outline-light {
     font-size: 0.75rem;
-    padding: 0.35rem 0.6rem;
+    padding: 0.45rem 0.75rem;
+    min-height: 44px;
+    min-width: 44px;
+    display: flex;
+    align-items: center;
   }
 
+  /* Page Header Mobile */
   .page-header {
-    padding: 0.9rem;
+    padding: 1rem 0.9rem;
     margin-bottom: 1rem;
+    border-radius: 8px;
   }
 
   .page-header h1 {
-    font-size: 1.3rem;
+    font-size: 1.4rem;
     font-weight: 700;
     margin-bottom: 0.3rem;
   }
@@ -1325,90 +1349,82 @@ input:not(:checked) + .toggle-slider {
     margin: 0;
   }
 
-  .search-section {
-    margin-bottom: 1.2rem;
-  }
-
-  .search-container {
-    padding: 0.9rem;
-  }
-
-  .search-input {
-    padding: 0.5rem 0.7rem;
-    font-size: 0.85rem;
-  }
-
-  .search-label {
-    font-size: 0.8rem;
-    margin-bottom: 0.3rem;
-  }
-
-  .form-group {
-    margin-bottom: 0.8rem;
-  }
-
-  .department-section {
-    margin-bottom: 1.5rem;
-  }
-
-  .department-header {
-    padding: 0.7rem 0.9rem;
-  }
-
-  .department-header h3 {
-    font-size: 0.95rem;
+  /* Login Container Mobile */
+  .login-container {
+    padding: 1rem 0.75rem;
+    min-height: auto;
+    margin-top: 1rem;
   }
 
   .login-card {
-    padding: 1.25rem;
+    padding: 1.5rem;
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
-    border-radius: 10px;
-  }
-
-  .login-container {
-    padding: 1rem;
-    min-height: auto;
+    border-radius: 12px;
+    width: 100%;
   }
 
   .login-header h2 {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
   }
 
   .login-header p {
-    font-size: 0.85rem;
-  }
-
-  .form-group {
-    margin-bottom: 1rem;
-  }
-
-  .form-label {
-    font-size: 0.85rem;
-  }
-
-  .form-control {
-    padding: 0.6rem 0.8rem;
     font-size: 0.9rem;
   }
 
+  .login-form {
+    width: 100%;
+  }
+
+  .form-group {
+    margin-bottom: 1.2rem;
+  }
+
+  .form-label {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .form-control,
   .input-group-text {
-    padding: 0.6rem 0.8rem;
+    padding: 0.75rem 0.9rem;
+    font-size: 1rem;
+    border-radius: 6px;
+  }
+
+  .input-group-text {
+    background-color: #f8f9fa;
+    border: 2px solid #e9ecef;
   }
 
   .btn-primary {
-    padding: 0.6rem;
-    font-size: 0.85rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    min-height: 44px;
+    border-radius: 8px;
+    font-weight: 600;
   }
 
   .alert {
-    padding: 0.75rem;
-    font-size: 0.85rem;
+    padding: 0.9rem;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    border-radius: 8px;
   }
 
-  /* Dashboard Card Adjustments */
+  /* Dashboard Card Mobile */
+  .faculty-dashboard {
+    margin-top: 0;
+    padding-top: 0.5rem;
+  }
+
   .dashboard-card {
-    padding: 1.25rem;
-    margin-bottom: 1rem;
+    padding: 1.5rem;
+    margin: 0.75rem auto;
+    border-radius: 12px;
+    width: 100%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   }
 
   .dashboard-header {
@@ -1416,61 +1432,158 @@ input:not(:checked) + .toggle-slider {
     gap: 0.75rem;
     padding-bottom: 1rem;
     margin-bottom: 1rem;
+    border-bottom: 2px solid #e9ecef;
   }
 
   .dashboard-header h2 {
-    font-size: 1.3rem;
+    font-size: 1.4rem;
+    margin: 0;
     margin-bottom: 0.25rem;
+    color: var(--primary-color);
   }
 
   .dashboard-header p {
     font-size: 0.85rem;
+    margin: 0;
+    color: #6c757d;
   }
 
   .btn-outline-danger {
     width: 100%;
     font-size: 0.85rem;
-    padding: 0.5rem;
+    padding: 0.6rem 0.8rem;
+    min-height: 44px;
+    border-radius: 8px;
   }
 
+  /* Faculty Info Mobile */
   .faculty-info {
     padding: 1rem;
     margin-bottom: 1.5rem;
+    background-color: #f8f9fa;
+    border-radius: 8px;
   }
 
   .info-row {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    padding: 0.6rem 0;
-    gap: 0.3rem;
+    padding: 0.75rem 0;
+    gap: 0.25rem;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .info-row:last-child {
+    border-bottom: none;
   }
 
   .info-label {
-    font-size: 0.85rem;
-    font-weight: 600;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-transform: uppercase;
   }
 
   .info-value {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
+    color: var(--dark-color);
+    font-weight: 500;
   }
 
-  /* Table Adjustments for Mobile */
-  .department-section {
+  /* Availability Section Mobile */
+  .availability-section {
+    padding: 1.5rem 0;
+    text-align: center;
+  }
+
+  .availability-label {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    color: var(--dark-color);
+  }
+
+  .toggle-wrapper {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .toggle-switch {
+    width: 60px;
+    height: 32px;
+  }
+
+  .toggle-slider {
+    border-radius: 32px;
+    background-color: #ccc;
+  }
+
+  .toggle-slider::before {
+    height: 24px;
+    width: 24px;
+    left: 4px;
+    bottom: 4px;
+  }
+
+  input:checked + .toggle-slider::before {
+    transform: translateX(28px);
+  }
+
+  .toggle-status {
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    min-width: 120px;
+  }
+
+  /* Status Info Mobile */
+  .status-info {
+    padding: 1rem !important;
+    border-radius: 8px;
+    margin-top: 1rem !important;
+  }
+
+  .status-dot-large {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .status-info p {
+    font-size: 0.95rem;
+  }
+
+  .status-info small {
+    font-size: 0.8rem;
+  }
+
+  /* Search Section Mobile */
+  .search-section {
     margin-bottom: 1.5rem;
   }
 
-  .department-header {
-    padding: 0.75rem 1rem;
+  .search-container {
+    padding: 1rem;
+    border-radius: 10px;
   }
 
-  .department-header h3 {
-    font-size: 1.1rem;
-    margin: 0;
+  .search-label {
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
   }
 
+  .search-input {
+    padding: 0.65rem 0.8rem;
+    font-size: 0.9rem;
+    border-radius: 6px;
+  }
+
+  /* Table Mobile - Card View */
   .faculty-table {
-    font-size: 0.75rem;
+    font-size: 0.85rem;
   }
 
   .faculty-table thead {
@@ -1482,41 +1595,43 @@ input:not(:checked) + .toggle-slider {
   .faculty-table td {
     display: block;
     width: 100%;
+    padding: 0;
+  }
+
+  .faculty-table tbody {
+    padding: 0;
   }
 
   .faculty-table tr {
     margin-bottom: 1rem;
     border: 1px solid #e9ecef;
-    border-radius: var(--border-radius);
-    padding: 0.75rem;
+    border-radius: 10px;
+    padding: 1rem;
     background-color: white;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   }
 
   .faculty-table tbody tr:hover {
     transform: none;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
   }
 
   .faculty-table td {
-    padding: 0.5rem 0;
+    padding: 0.6rem 0;
     text-align: left;
     border: none;
+    font-size: 0.9rem;
   }
 
   .faculty-table td:before {
     content: attr(data-label);
     font-weight: 700;
     color: var(--primary-color);
-    display: inline-block;
-    width: 100%;
-    margin-bottom: 0.25rem;
+    display: block;
+    margin-bottom: 0.3rem;
     font-size: 0.75rem;
     text-transform: uppercase;
-  }
-
-  .faculty-table tbody tr:last-child {
-    margin-bottom: 0;
+    letter-spacing: 0.5px;
   }
 
   .status-indicator {
@@ -1524,71 +1639,61 @@ input:not(:checked) + .toggle-slider {
     align-items: center;
     gap: 0.5rem;
     margin-top: 0.25rem;
+    font-size: 0.85rem;
   }
 
   .status-dot {
     width: 10px;
     height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
   }
 
-  .status-text {
-    font-size: 0.8rem;
-  }
-
-  /* Toggle Adjustments */
-  .availability-section {
-    padding: 1.5rem 0;
-  }
-
-  .availability-label {
-    font-size: 0.9rem;
-    margin-bottom: 1rem;
-  }
-
-  .toggle-wrapper {
-    flex-direction: column;
-    gap: 0.75rem;
-    align-items: center;
-  }
-
-  .toggle-switch {
-    width: 55px;
-    height: 28px;
-  }
-
-  .toggle-slider {
-    border-radius: 28px;
-  }
-
-  .toggle-slider::before {
-    height: 22px;
-    width: 22px;
-    left: 3px;
-    bottom: 3px;
-  }
-
-  input:checked + .toggle-slider::before {
-    transform: translateX(27px);
-  }
-
-  .toggle-status {
-    font-size: 0.95rem;
-    padding: 0.4rem 0.8rem;
-    min-width: auto;
-  }
-
-  /* Footer adjustments */
+  /* Footer Mobile */
   .footer {
     padding: 1.5rem 1rem;
     font-size: 0.85rem;
+    margin-top: 2rem;
   }
 
+  /* Department Section Mobile */
+  .department-section {
+    margin-bottom: 1.5rem;
+  }
+
+  .department-header {
+    padding: 1rem;
+    border-radius: 10px;
+  }
+
+  .department-header h3 {
+    font-size: 1.1rem;
+    margin: 0;
+  }
+
+  /* Grid Adjustments */
   .col-md-10,
   .col-md-6,
   .col-lg-5,
   .col-lg-4,
-  .col-md-5 {
+  .col-md-5,
+  .col-sm-11,
+  .col-xl-5 {
     padding: 0.5rem;
+  }
+
+  .row {
+    margin-left: -0.5rem;
+    margin-right: -0.5rem;
+  }
+
+  /* Animation adjustments for mobile */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
