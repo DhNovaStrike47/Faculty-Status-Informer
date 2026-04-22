@@ -1,6 +1,13 @@
 var app = angular.module('facultyApp', []);
 
 /* ============================================
+   API Configuration
+   ============================================ */
+const API_BASE_URL = window.location.hostname === 'localhost' 
+    ? 'http://localhost:5000' 
+    : 'https://your-deployed-backend.com';
+
+/* ============================================
    Main Controller (Faculty Listing Page)
    ============================================ */
 app.controller('MainController', function($scope, $http, $filter) {
@@ -13,7 +20,7 @@ app.controller('MainController', function($scope, $http, $filter) {
 
     // Get all faculties and group by department
     $scope.getAllFaculties = function() {
-        $http.get('http://localhost:5000/api/faculties')
+        $http.get(API_BASE_URL + '/api/faculties')
             .then(function(response) {
                 // Handle both array format and object with faculties property
                 $scope.faculties = response.data.faculties || response.data;
