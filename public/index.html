@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html ng-app="facultyApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Availability Checker</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body ng-controller="MainController">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-calendar-check"></i> Faculty Availability Checker
+            </a>
+            <button class="btn btn-outline-light" ng-click="goToFacultyPage()">
+                <i class="fas fa-sign-in-alt"></i> Faculty Login
+            </button>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-sm-11 col-md-10">
+                <div class="page-header">
+                    <h1>Faculty Availability Status</h1>
+                    <p class="text-muted">Check the availability of faculty members by department</p>
+                </div>
+
+                <!-- Search Section -->
+                <div class="search-section">
+                    <div class="search-container">
+                        <div class="row">
+                            <div class="col-md-5">
+                                <div class="form-group">
+                                    <label for="facultySearch" class="search-label">
+                                        <i class="fas fa-search"></i> Search Faculty Name
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        id="facultySearch"
+                                        class="form-control search-input" 
+                                        ng-model="searchFacultyName"
+                                        ng-change="applyFilters()"
+                                        placeholder="Enter faculty name...">
+                                </div>
+                            </div>
+                            <div class="col-md-5">
+                                <div class="form-group">
+                                    <label for="departmentFilter" class="search-label">
+                                        <i class="fas fa-filter"></i> Filter by Department
+                                    </label>
+                                    <select 
+                                        id="departmentFilter"
+                                        class="form-control search-input" 
+                                        ng-model="searchDepartment"
+                                        ng-change="applyFilters()">
+                                        <option value="">-- All Departments --</option>
+                                        <option ng-repeat="dept in allDepartments" value="{{dept}}">{{dept}}</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label class="search-label" style="display: block; margin-bottom: 5px;">
+                                        <span style="color: transparent;">X</span>
+                                    </label>
+                                    <button class="btn btn-outline-primary btn-block" ng-click="clearFilters()">
+                                        <i class="fas fa-times"></i> Clear
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="search-results-info">
+                            <small class="text-muted">
+                                Showing <strong>{{filteredFaculties.length}}</strong> faculty member(s)
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <div ng-repeat="(department, faculties) in groupedFaculties" class="department-section">
+                    <div class="department-header">
+                        <h3>{{department}}</h3>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover faculty-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Sr No</th>
+                                    <th scope="col">Faculty Name</th>
+                                    <th scope="col">Department</th>
+                                    <th scope="col">Cabin No</th>
+                                    <th scope="col">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="faculty in faculties" class="faculty-row">
+                                    <td data-label="Sr No">{{faculty.srNo}}</td>
+                                    <td data-label="Faculty Name" class="faculty-name">{{faculty.name}}</td>
+                                    <td data-label="Department">{{faculty.department}}</td>
+                                    <td data-label="Cabin No">{{faculty.cabinNo}}</td>
+                                    <td data-label="Status">
+                                        <span class="status-indicator">
+                                            <span class="status-dot" ng-style="{'background-color': getDotColor(faculty.isAvailable)}"></span>
+                                            <span class="status-text" ng-class="getStatusClass(faculty.isAvailable)">
+                                                {{getStatus(faculty.isAvailable)}}
+                                            </span>
+                                        </span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div ng-if="!groupedFaculties || (groupedFaculties | json) === '{}'" class="alert alert-info alert-custom" role="alert">
+                    <i class="fas fa-info-circle"></i> 
+                    <span ng-if="filteredFaculties.length === 0 && (searchFacultyName || searchDepartment)">
+                        No faculty members match your search criteria. Please try different filters.
+                    </span>
+                    <span ng-if="filteredFaculties.length === 0 && !searchFacultyName && !searchDepartment">
+                        No faculties available at the moment.
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Faculty Availability Checker. All rights reserved.</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

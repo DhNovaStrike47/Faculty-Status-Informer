@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html ng-app="facultyApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faculty Login - Faculty Availability Checker</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body ng-controller="FacultyController">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-calendar-check"></i> Faculty Availability Checker
+            </a>
+            <button class="btn btn-outline-light" ng-click="goToMainPage()" ng-show="!isLoggedIn">
+                <i class="fas fa-home"></i> Back to Home
+            </button>
+        </div>
+    </nav>
+
+    <div class="container-fluid h-100">
+        <!-- Login Section -->
+        <div ng-show="!isLoggedIn" class="login-container">
+            <div class="login-card" style="width: 100%; max-width: 450px;">
+                        <div class="login-header">
+                            <h2>Faculty Login</h2>
+                            <p class="text-muted">Update your availability status</p>
+                        </div>
+
+                        <form ng-submit="login()" class="login-form">
+                            <!-- Email Field -->
+                            <div class="form-group">
+                                <label for="email" class="form-label">Gmail Address</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                    </div>
+                                    <input type="email" class="form-control" id="email" 
+                                           placeholder="Enter your gmail" ng-model="email" required>
+                                </div>
+                            </div>
+
+                            <!-- Password Field -->
+                            <div class="form-group">
+                                <label for="password" class="form-label">Password</label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                                    </div>
+                                    <input type="{{showPassword ? 'text' : 'password'}}" class="form-control" 
+                                           id="password" placeholder="Enter your password" ng-model="password" required>
+                                    <div class="input-group-append">
+                                        <button class="btn btn-outline-secondary" type="button" 
+                                                ng-click="togglePasswordVisibility()">
+                                            <i class="fas" ng-class="{'fa-eye': !showPassword, 'fa-eye-slash': showPassword}"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Error Message -->
+                            <div ng-show="loginError" class="alert alert-danger alert-dismissible fade show" role="alert">
+                                <i class="fas fa-exclamation-circle"></i> {{loginError}}
+                            </div>
+
+                            <!-- Login Button -->
+                            <button type="submit" class="btn btn-primary btn-block btn-lg mt-3">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </button>
+                        </form>
+
+                        <hr class="my-4">
+                        <p class="text-center text-muted small">Demo Credentials: faculty@gmail.com / password123</p>
+                    </div>
+                </div>
+
+        <!-- Dashboard Section -->
+        <div ng-show="isLoggedIn" class="faculty-dashboard">
+            <div class="row justify-content-center mt-5">
+                <div class="col-12 col-sm-11 col-md-8 col-lg-6 col-xl-5">
+                    <div class="dashboard-card">
+                        <div class="dashboard-header">
+                            <div>
+                                <h2>Welcome, <span class="faculty-name-profile">{{currentFaculty.name}}</span></h2>
+                                <p class="text-muted">{{currentFaculty.department}}</p>
+                            </div>
+                            <button class="btn btn-outline-danger btn-sm" ng-click="logout()">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+
+                        <div class="faculty-info">
+                            <div class="info-row">
+                                <span class="info-label">Email:</span>
+                                <span class="info-value">{{currentFaculty.email}}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Department:</span>
+                                <span class="info-value">{{currentFaculty.department}}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Cabin No:</span>
+                                <span class="info-value">{{currentFaculty.cabinNo}}</span>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <!-- Availability Toggle -->
+                        <div class="availability-section">
+                            <p class="availability-label">Set Your Availability Status</p>
+                            <div class="toggle-wrapper">
+                                <label class="toggle-switch" ng-class="{'disabled': toggleDisabled}">
+                                    <input type="checkbox" ng-model="isAvailable" ng-change="toggleAvailability()" 
+                                           ng-disabled="toggleDisabled">
+                                    <span class="toggle-slider" ng-class="{'toggle-on': isAvailable, 'toggle-off': !isAvailable}"></span>
+                                </label>
+                                <span class="toggle-status" ng-class="{'status-available': isAvailable, 'status-unavailable': !isAvailable}">
+                                    {{isAvailable ? 'AVAILABLE' : 'UNAVAILABLE'}}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="status-info mt-4 p-3" ng-class="{'bg-success-light': isAvailable, 'bg-danger-light': !isAvailable}">
+                            <div class="d-flex align-items-center">
+                                <span class="status-dot-large" ng-style="{'background-color': isAvailable ? '#28a745' : '#dc3545'}"></span>
+                                <div class="ml-3">
+                                    <p class="mb-0 font-weight-bold" ng-class="{'text-success': isAvailable, 'text-danger': !isAvailable}">
+                                        {{isAvailable ? 'You are Available' : 'You are Unavailable'}}
+                                    </p>
+                                    <small class="text-muted">
+                                        {{isAvailable ? 'Students can meet you in your cabin' : 'Students cannot reach you at the moment'}}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Faculty Availability Checker. All rights reserved.</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
