@@ -12,7 +12,8 @@ const corsOptions = {
   origin: [
     'http://localhost:3000',
     'http://localhost:5000',
-    'https://faculty-status-informer-eight.vercel.app'
+    'https://faculty-status-informer-eight.vercel.app',
+    'https://faculty-status-informer.onrender.com'
   ],
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],

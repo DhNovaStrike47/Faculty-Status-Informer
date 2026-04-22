@@ -4,7 +4,7 @@ var app = angular.module('facultyApp', []);
    API Configuration
    ============================================ */
 // For local development: http://localhost:5000
-// For production: https://your-deployed-backend.onrender.com
+// For production: https://faculty-status-informer.onrender.com
 const API_BASE_URL = window.location.hostname === 'localhost' 
     ? 'http://localhost:5000' 
     : 'https://faculty-status-informer.onrender.com';
