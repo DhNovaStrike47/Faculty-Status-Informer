@@ -27,8 +27,29 @@ app.use(express.static('public'));
 
 // MongoDB Connection
 mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/faculty_checker')
-.then(() => {
+.then(async () => {
   console.log('MongoDB connected successfully');
+  
+  // Auto-seed database if empty
+  try {
+    const Faculty = require('./models/Faculty');
+    const count = await Faculty.countDocuments();
+    
+    if (count === 0) {
+      console.log('Database is empty. Auto-seeding faculty data...');
+      const { facultyData } = require('./seedDatabase');
+      
+      for (const data of facultyData) {
+        const faculty = new Faculty(data);
+        await faculty.save();
+      }
+      console.log(`Successfully seeded ${facultyData.length} faculty members!`);
+    } else {
+      console.log(`Database contains ${count} existing faculty members. Skipping seed.`);
+    }
+  } catch (seedError) {
+    console.error('Auto-seed error (continuing anyway):', seedError.message);
+  }
 })
 .catch(err => {
   console.log('MongoDB connection error:', err);

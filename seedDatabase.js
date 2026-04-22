@@ -295,4 +295,13 @@ async function seedDatabase() {
   }
 }
 
-seedDatabase();
+// Export functions for use in server.js
+module.exports = {
+  facultyData,
+  seedDatabase
+};
+
+// Only run if this file is executed directly
+if (require.main === module) {
+  seedDatabase();
+}
