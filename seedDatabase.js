@@ -7,8 +7,8 @@ require('dotenv').config();
 // Complete faculty data organized by department with direct generated emails
 const facultyData = [
   // Applied Mechanics (18 faculty)
-  { srNo: 1, name: "Dr. V.B. Patel – Professor & Head of Department", email: "vbpatel@gmail.com", password: "password123", department: "Applied Mechanics", cabinNo: "AM-101" },
-  { srNo: 2, name: "Dr. Komal Dave – Professor", email: "komaldf1@gmail.com", password: "password123", department: "Applied Mechanics", cabinNo: "AM-102" },
+  { srNo: 1, name: "Dr. V.B. Patel – Professor & Head of Department", email: "vbpatel@gmail.com", password: "password123", department: "Applied Mechanics", cabinNo: "AM-101", isAvailable: true },
+  { srNo: 2, name: "Dr. Komal Dave – Professor", email: "komaldf1@gmail.com", password: "password123", department: "Applied Mechanics", cabinNo: "AM-102", isAvailable: true },
   { srNo: 3, name: "Dr. Ragesh Kapadia – Professor", email: "rageshkapadia@gma@gmail.com", password: "password123", department: "Applied Mechanics", cabinNo: "AM-103" },
   { srNo: 4, name: "Dr. Major Chaitanya Sanghvi – Professor & Head of Department", email: "majorchaitanyasang@gmail.com", password: "password123", department: "Applied Mechanics", cabinNo: "AM-104" },
   { srNo: 5, name: "Dr. Gopal Tank – Professor", email: "gopaltank@gmail.com", password: "password123", department: "Applied Mechanics", cabinNo: "AM-105" },
@@ -27,17 +27,17 @@ const facultyData = [
   { srNo: 18, name: "Dr. Yogesh Chauhan", email: "yogeshchauhan@gmail.com", password: "password123", department: "Applied Mechanics", cabinNo: "AM-118" },
 
   // Automobile Engineering (8 faculty)
-  { srNo: 19, name: "Vimal R. Patel", email: "vimalrpatel@gmail.com", password: "password123", department: "Automobile Engineering", cabinNo: "AU-101" },
+  { srNo: 19, name: "Vimal R. Patel", email: "vimalrpatel@gmail.com", password: "password123", department: "Automobile Engineering", cabinNo: "AU-101", isAvailable: true },
   { srNo: 20, name: "Paresh D. Patel", email: "pareshdpatel@gmail.com", password: "password123", department: "Automobile Engineering", cabinNo: "AU-102" },
   { srNo: 21, name: "Mazar A. Shaikh", email: "mazarashaikh@gmail.com", password: "password123", department: "Automobile Engineering", cabinNo: "AU-103" },
   { srNo: 22, name: "Bhavikkumar H. Kadiya", email: "bhavikkumarhkadiya@gmail.com", password: "password123", department: "Automobile Engineering", cabinNo: "AU-104" },
   { srNo: 23, name: "Sulaykumar N. Patel", email: "sulaykumarnpatel@gmail.com", password: "password123", department: "Automobile Engineering", cabinNo: "AU-105" },
   { srNo: 24, name: "Rituraj J. Choube", email: "riturajjchoube@gmail.com", password: "password123", department: "Automobile Engineering", cabinNo: "AU-106" },
-  { srNo: 25, name: "Kalpesh V. Vaghela", email: "kalpeshvvaghela@gmail.com", password: "password123", department: "Automobile Engineering", cabinNo: "AU-107" },
+  { srNo: 25, name: "Kalpesh V. Vaghela", email: "kalpeshvvaghela@gmail.com", password: "password123", department: "Automobile Engineering", cabinNo: "AU-107", isAvailable: true },
   { srNo: 26, name: "Jayendra P. Vasani", email: "jayendrapvasani@gmail.com", password: "password123", department: "Automobile Engineering", cabinNo: "AU-108" },
 
   // Biomedical Engineering (7 faculty)
-  { srNo: 27, name: "Mitul B. Patel", email: "mitulbpatel@gmail.com", password: "password123", department: "Biomedical Engineering", cabinNo: "BM-101" },
+  { srNo: 27, name: "Mitul B. Patel", email: "mitulbpatel@gmail.com", password: "password123", department: "Biomedical Engineering", cabinNo: "BM-101", isAvailable: true },
   { srNo: 28, name: "Bhaveshkumar H. Parmar", email: "bhaveshkumarhparmar@gmail.com", password: "password123", department: "Biomedical Engineering", cabinNo: "BM-102" },
   { srNo: 29, name: "Utkarsh V. Pancholi", email: "utkarshvpancholi@gmail.com", password: "password123", department: "Biomedical Engineering", cabinNo: "BM-103" },
   { srNo: 30, name: "Yogita M. Parikh", email: "yogitamparikh@gmail.com", password: "password123", department: "Biomedical Engineering", cabinNo: "BM-104" },
@@ -46,7 +46,7 @@ const facultyData = [
   { srNo: 33, name: "Harshal B. Patel", email: "harshalbpatel@gmail.com", password: "password123", department: "Biomedical Engineering", cabinNo: "BM-107" },
 
   // Chemical Engineering (13 faculty)
-  { srNo: 34, name: "Dr. Paresh Rana – Professor & Head of Department", email: "pareshrana@gmail.com", password: "password123", department: "Chemical Engineering", cabinNo: "CH-101" },
+  { srNo: 34, name: "Dr. Paresh Rana – Professor & Head of Department", email: "pareshrana@gmail.com", password: "password123", department: "Chemical Engineering", cabinNo: "CH-101", isAvailable: true },
   { srNo: 35, name: "Dr. Dharmendra Mandaliya – Professor", email: "dharmendraman@gmail.com", password: "password123", department: "Chemical Engineering", cabinNo: "CH-102" },
   { srNo: 36, name: "Dr. Anjali Bishnoi", email: "anjalibishnoi@gmail.com", password: "password123", department: "Chemical Engineering", cabinNo: "CH-103" },
   { srNo: 37, name: "Dr. Shital Amin", email: "shitalamin@gmail.com", password: "password123", department: "Chemical Engineering", cabinNo: "CH-104" },
@@ -80,7 +80,7 @@ const facultyData = [
   { srNo: 63, name: "Mrs. Prof. Jalpa Modi", email: "jalpamodi@gmail.com", password: "password123", department: "Civil Engineering", cabinNo: "CV-117" },
 
   // Computer Engineering (22 faculty)
-  { srNo: 64, name: "Mr. Pragnesh Patel", email: "pragneshpatel@gmail.com", password: "password123", department: "Computer Engineering", cabinNo: "CO-101" },
+  { srNo: 64, name: "Mr. Pragnesh Patel", email: "pragneshpatel@gmail.com", password: "password123", department: "Computer Engineering", cabinNo: "CO-101", isAvailable: true },
   { srNo: 65, name: "Mr. Zishan Haider Noorani", email: "zishanhaidernoorani@gmail.com", password: "password123", department: "Computer Engineering", cabinNo: "CO-102" },
   { srNo: 66, name: "Dr. Nikunj Domadiya", email: "nikunjdomadiya@gmail.com", password: "password123", department: "Computer Engineering", cabinNo: "CO-103" },
   { srNo: 67, name: "Miss Payal Prajapati", email: "payalprajapati@gmail.com", password: "password123", department: "Computer Engineering", cabinNo: "CO-104" },
@@ -104,7 +104,7 @@ const facultyData = [
   { srNo: 85, name: "Mr. Maitrik Shah", email: "maitrikshah@gmail.com", password: "password123", department: "Computer Engineering", cabinNo: "CO-122" },
 
   // Electrical Engineering (30 faculty)
-  { srNo: 86, name: "Mrs. Rachana Patel", email: "rachanapatel@gmail.com", password: "password123", department: "Electrical Engineering", cabinNo: "EE-101" },
+  { srNo: 86, name: "Mrs. Rachana Patel", email: "rachanapatel@gmail.com", password: "password123", department: "Electrical Engineering", cabinNo: "EE-101", isAvailable: true },
   { srNo: 87, name: "Mr. Priyadarshi Miteshkumar", email: "priyadarshimiteshkumar@gmail.com", password: "password123", department: "Electrical Engineering", cabinNo: "EE-102" },
   { srNo: 88, name: "Mr. Lalji Katariya", email: "laljikatariya@gmail.com", password: "password123", department: "Electrical Engineering", cabinNo: "EE-103" },
   { srNo: 89, name: "Mr. Mohammedirfan Siddiqui", email: "mohammedirfansiddiq@gmail.com", password: "password123", department: "Electrical Engineering", cabinNo: "EE-104" },
@@ -136,7 +136,7 @@ const facultyData = [
   { srNo: 115, name: "Mr. Nilesh Rabara", email: "nileshrabara@gmail.com", password: "password123", department: "Electrical Engineering", cabinNo: "EE-130" },
 
   // Electronics & Communication Engineering (23 faculty)
-  { srNo: 116, name: "Abhay Upadhyay", email: "abhayupadhyay@gmail.com", password: "password123", department: "Electronics & Communication Engineering", cabinNo: "EC-101" },
+  { srNo: 116, name: "Abhay Upadhyay", email: "abhayupadhyay@gmail.com", password: "password123", department: "Electronics & Communication Engineering", cabinNo: "EC-101", isAvailable: true },
   { srNo: 117, name: "Sanjay Vaishnav", email: "sanjayvaishnav@gmail.com", password: "password123", department: "Electronics & Communication Engineering", cabinNo: "EC-102" },
   { srNo: 118, name: "Hitesh Desai", email: "hitesh.desai@gmail.com", password: "password123", department: "Electronics & Communication Engineering", cabinNo: "EC-103" },
   { srNo: 119, name: "Avani Vithalani", email: "avanivithalani@gmail.com", password: "password123", department: "Electronics & Communication Engineering", cabinNo: "EC-104" },
@@ -161,7 +161,7 @@ const facultyData = [
   { srNo: 138, name: "Chandulal Vithalani", email: "chandulalvithalani@gmail.com", password: "password123", department: "Electronics & Communication Engineering", cabinNo: "EC-123" },
 
   // Information Technology (16 faculty)
-  { srNo: 139, name: "Bhavesh Prajapati", email: "bhaveshprajapati@gmail.com", password: "password123", department: "Information Technology", cabinNo: "IT-101" },
+  { srNo: 139, name: "Bhavesh Prajapati", email: "bhaveshprajapati@gmail.com", password: "password123", department: "Information Technology", cabinNo: "IT-101", isAvailable: true },
   { srNo: 140, name: "Bakul Panchal", email: "bakulpanchal@gmail.com", password: "password123", department: "Information Technology", cabinNo: "IT-102" },
   { srNo: 141, name: "Swati Patel", email: "swatipatel@gmail.com", password: "password123", department: "Information Technology", cabinNo: "IT-103" },
   { srNo: 142, name: "Pradip Patel", email: "pradippatel@gmail.com", password: "password123", department: "Information Technology", cabinNo: "IT-104" },
@@ -179,7 +179,7 @@ const facultyData = [
   { srNo: 154, name: "Kuntesh Jani", email: "kunteshjani@gmail.com", password: "password123", department: "Information Technology", cabinNo: "IT-116" },
 
   // Instrumentation & Control (12 faculty)
-  { srNo: 155, name: "Dr. Nilay N Bhuptani – Principal", email: "nilaynbhuptani@gmail.com", password: "password123", department: "Instrumentation & Control", cabinNo: "IC-101" },
+  { srNo: 155, name: "Dr. Nilay N Bhuptani – Principal", email: "nilaynbhuptani@gmail.com", password: "password123", department: "Instrumentation & Control", cabinNo: "IC-101", isAvailable: true },
   { srNo: 156, name: "Dr. Manish Thakker – Professor & Head of Department", email: "manishthakker@gmail.com", password: "password123", department: "Instrumentation & Control", cabinNo: "IC-102" },
   { srNo: 157, name: "Dr. Kunal Bhoyania", email: "kunalbhoyania@gmail.com", password: "password123", department: "Instrumentation & Control", cabinNo: "IC-103" },
   { srNo: 158, name: "Dr. Tejas Shah", email: "tejasshah@gmail.com", password: "password123", department: "Instrumentation & Control", cabinNo: "IC-104" },
@@ -193,7 +193,7 @@ const facultyData = [
   { srNo: 166, name: "Miss. Nidhi Kanani", email: "nidhikanani@gmail.com", password: "password123", department: "Instrumentation & Control", cabinNo: "IC-112" },
 
   // Mechanical Engineering (36 faculty)
-  { srNo: 167, name: "Mr. Dheeraj Chandra", email: "dheerajchandra@gmail.com", password: "password123", department: "Mechanical Engineering", cabinNo: "ME-101" },
+  { srNo: 167, name: "Mr. Dheeraj Chandra", email: "dheerajchandra@gmail.com", password: "password123", department: "Mechanical Engineering", cabinNo: "ME-101", isAvailable: true },
   { srNo: 168, name: "Dr. Ankitkumar Pambhar", email: "ankitkumarpambhar@gmail.com", password: "password123", department: "Mechanical Engineering", cabinNo: "ME-102" },
   { srNo: 169, name: "Mr. Hiren Patel", email: "hirenpatel@gmail.com", password: "password123", department: "Mechanical Engineering", cabinNo: "ME-103" },
   { srNo: 170, name: "Dr. Altafhussain G. Momin", email: "altafhussaingmomin@gmail.com", password: "password123", department: "Mechanical Engineering", cabinNo: "ME-104" },
@@ -231,7 +231,7 @@ const facultyData = [
   { srNo: 202, name: "Mr. Ashwinkumar Patel", email: "ashwinkumarpatel@gmail.com", password: "password123", department: "Mechanical Engineering", cabinNo: "ME-136" },
 
   // Science & Humanities (13 faculty)
-  { srNo: 203, name: "Anjali Bishnoi", email: "anjalibishnoish@gmail.com", password: "password123", department: "Science & Humanities", cabinNo: "SH-101" },
+  { srNo: 203, name: "Anjali Bishnoi", email: "anjalibishnoish@gmail.com", password: "password123", department: "Science & Humanities", cabinNo: "SH-101", isAvailable: true },
   { srNo: 204, name: "Purvi Shukla", email: "purvishuklash@gmail.com", password: "password123", department: "Science & Humanities", cabinNo: "SH-102" },
   { srNo: 205, name: "Sandip Bhatt", email: "sandipbhattsh@gmail.com", password: "password123", department: "Science & Humanities", cabinNo: "SH-103" },
   { srNo: 206, name: "Dharti Gohel", email: "dhartigohel@gmail.com", password: "password123", department: "Science & Humanities", cabinNo: "SH-104" },
@@ -246,7 +246,7 @@ const facultyData = [
   { srNo: 215, name: "Vaishali Adhvaryu", email: "vaishaliadhvaryu@gmail.com", password: "password123", department: "Science & Humanities", cabinNo: "SH-113" },
 
   // Environmental Engineering (9 faculty)
-  { srNo: 216, name: "Chetna Patel", email: "chetnapatel@gmail.com", password: "password123", department: "Environmental Engineering", cabinNo: "EN-101" },
+  { srNo: 216, name: "Chetna Patel", email: "chetnapatel@gmail.com", password: "password123", department: "Environmental Engineering", cabinNo: "EN-101", isAvailable: true },
   { srNo: 217, name: "Bina Patel", email: "binapatel@gmail.com", password: "password123", department: "Environmental Engineering", cabinNo: "EN-102" },
   { srNo: 218, name: "Yogesh Gajera", email: "yogeshgajera@gmail.com", password: "password123", department: "Environmental Engineering", cabinNo: "EN-103" },
   { srNo: 219, name: "Dimpi Shah", email: "dimpishah@gmail.com", password: "password123", department: "Environmental Engineering", cabinNo: "EN-104" },
@@ -257,7 +257,7 @@ const facultyData = [
   { srNo: 224, name: "Huma Syed", email: "humasyed@gmail.com", password: "password123", department: "Environmental Engineering", cabinNo: "EN-109" },
 
   // Plastic Engineering (4 faculty)
-  { srNo: 225, name: "Dr. Rupande Desai – Associate Professor & Head of Department", email: "rupandedesai@gmail.com", password: "password123", department: "Plastic Engineering", cabinNo: "PL-101" },
+  { srNo: 225, name: "Dr. Rupande Desai – Associate Professor & Head of Department", email: "rupandedesai@gmail.com", password: "password123", department: "Plastic Engineering", cabinNo: "PL-101", isAvailable: true },
   { srNo: 226, name: "Mrs. Stuti Shah", email: "stutishah@gmail.com", password: "password123", department: "Plastic Engineering", cabinNo: "PL-102" },
   { srNo: 227, name: "Mr. Kintu Jain", email: "kintujain@gmail.com", password: "password123", department: "Plastic Engineering", cabinNo: "PL-103" },
   { srNo: 228, name: "Mrs. Hetal Shah", email: "hetalshah@gmail.com", password: "password123", department: "Plastic Engineering", cabinNo: "PL-104" }
