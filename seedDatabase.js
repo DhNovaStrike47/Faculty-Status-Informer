@@ -1,5 +1,3 @@
-
-
 const mongoose = require('mongoose');
 const Faculty = require('./models/Faculty');
 require('dotenv').config();
@@ -9,7 +7,7 @@ const facultyData = [
   // Applied Mechanics (18 faculty)
   { srNo: 1, name: "Dr. V.B. Patel – Professor & Head of Department", email: "vbpatel@gmail.com", password: "password123", department: "Applied Mechanics", cabinNo: "AM-101", isAvailable: true },
   { srNo: 2, name: "Dr. Komal Dave – Professor", email: "komaldf1@gmail.com", password: "password123", department: "Applied Mechanics", cabinNo: "AM-102", isAvailable: true },
-  { srNo: 3, name: "Dr. Ragesh Kapadia – Professor", email: "rageshkapadia@gma@gmail.com", password: "password123", department: "Applied Mechanics", cabinNo: "AM-103" },
+  { srNo: 3, name: "Dr. Ragesh Kapadia – Professor", email: "rageshkapadia@gmail.com", password: "password123", department: "Applied Mechanics", cabinNo: "AM-103" },
   { srNo: 4, name: "Dr. Major Chaitanya Sanghvi – Professor & Head of Department", email: "majorchaitanyasang@gmail.com", password: "password123", department: "Applied Mechanics", cabinNo: "AM-104" },
   { srNo: 5, name: "Dr. Gopal Tank – Professor", email: "gopaltank@gmail.com", password: "password123", department: "Applied Mechanics", cabinNo: "AM-105" },
   { srNo: 6, name: "Mrs. Priti Mehta", email: "pritimehta@gmail.com", password: "password123", department: "Applied Mechanics", cabinNo: "AM-106" },

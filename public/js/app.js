@@ -5,14 +5,14 @@ var app = angular.module('facultyApp', []);
    ============================================ */
 // For local development: http://localhost:5000
 // For production: https://faculty-status-informer.onrender.com
-const API_BASE_URL = window.location.hostname === 'localhost' 
-    ? 'http://localhost:5000' 
+const API_BASE_URL = window.location.hostname === 'localhost'
+    ? 'http://localhost:5000'
     : 'https://faculty-status-informer.onrender.com';
 
 /* ============================================
    Main Controller (Faculty Listing Page)
    ============================================ */
-app.controller('MainController', function($scope, $http, $filter) {
+app.controller('MainController', function($scope, $http, $filter, $interval) {
     $scope.faculties = [];
     $scope.groupedFaculties = {};
     $scope.searchFacultyName = '';
@@ -110,11 +110,11 @@ app.controller('MainController', function($scope, $http, $filter) {
     $scope.getAllFaculties();
 
     // Refresh faculties every 10 seconds for real-time updates
-    setInterval(function() {
-        $scope.$apply(function() {
-            $scope.getAllFaculties();
-        });
-    }, 10000);
+    // ($interval triggers the digest itself and is cleaned up below)
+    var refreshTimer = $interval($scope.getAllFaculties, 10000);
+    $scope.$on('$destroy', function() {
+        $interval.cancel(refreshTimer);
+    });
 });
 
 /* ============================================
@@ -138,13 +138,13 @@ app.controller('FacultyController', function($scope, $http) {
     // Faculty login
     $scope.login = function() {
         $scope.loginError = '';
-        
+
         if (!$scope.email || !$scope.password) {
             $scope.loginError = 'Email and password are required';
             return;
         }
 
-        $http.post('http://localhost:5000/api/login', {
+        $http.post(API_BASE_URL + '/api/login', {
             email: $scope.email,
             password: $scope.password
         })
@@ -169,16 +169,18 @@ app.controller('FacultyController', function($scope, $http) {
             });
     };
 
-    // Toggle faculty availability
+    // Toggle faculty availability (sends the JWT so the server can verify us)
     $scope.toggleAvailability = function() {
         $scope.toggleDisabled = true;
         const facultyId = $scope.currentFaculty._id || $scope.currentFaculty.id;
+        const token = localStorage.getItem('facultyToken');
 
-        $http.put('http://localhost:5000/api/faculty/' + facultyId + '/availability', {
-            isAvailable: $scope.isAvailable
-        })
+        $http.put(
+            API_BASE_URL + '/api/faculty/' + facultyId + '/availability',
+            { isAvailable: $scope.isAvailable },
+            { headers: { Authorization: 'Bearer ' + token } }
+        )
             .then(function(response) {
-                console.log('Availability updated successfully');
                 $scope.currentFaculty.isAvailable = $scope.isAvailable;
                 localStorage.setItem('currentFaculty', JSON.stringify($scope.currentFaculty));
             })
@@ -186,7 +188,14 @@ app.controller('FacultyController', function($scope, $http) {
                 console.error('Error updating availability:', error);
                 // Revert the toggle on error
                 $scope.isAvailable = !$scope.isAvailable;
-                alert('Failed to update availability. Please try again.');
+
+                if (error.status === 401) {
+                    // Token missing/expired: force a fresh login
+                    $scope.logout();
+                    $scope.loginError = 'Session expired. Please log in again.';
+                } else {
+                    alert('Failed to update availability. Please try again.');
+                }
             })
             .finally(function() {
                 $scope.toggleDisabled = false;
@@ -214,7 +223,7 @@ app.controller('FacultyController', function($scope, $http) {
     $scope.checkLogin = function() {
         const token = localStorage.getItem('facultyToken');
         const faculty = localStorage.getItem('currentFaculty');
-        
+
         if (token && faculty) {
             $scope.currentFaculty = JSON.parse(faculty);
             $scope.isAvailable = $scope.currentFaculty.isAvailable || false;

@@ -1,9 +1,13 @@
+const jwt = require('jsonwebtoken');
 const Faculty = require('../models/Faculty');
-const bcrypt = require('bcryptjs');
 
-// Dummy JWT signing (since we're not using a full JWT library in the controller)
-function getToken(data) {
-  return Buffer.from(JSON.stringify(data)).toString('base64');
+// Create a real, signed JWT (expires in 8 hours)
+function signToken(faculty) {
+  return jwt.sign(
+    { id: faculty._id, email: faculty.email },
+    process.env.JWT_SECRET,
+    { expiresIn: '8h' }
+  );
 }
 
 // Login Faculty
@@ -15,29 +19,22 @@ exports.loginFaculty = async (req, res) => {
       return res.status(400).json({ message: 'Please provide email and password' });
     }
 
-    // Find faculty by email
-    const faculty = await Faculty.findOne({ email });
+    // Find faculty by email (trim + lowercase so "A@x.com " still matches)
+    const faculty = await Faculty.findOne({ email: String(email).trim().toLowerCase() });
 
     if (!faculty) {
       return res.status(401).json({ message: 'Invalid credentials' });
     }
 
-    // Check password
     const isPasswordValid = await faculty.matchPassword(password);
 
     if (!isPasswordValid) {
       return res.status(401).json({ message: 'Invalid credentials' });
     }
 
-    // Create token
-    const token = getToken({
-      id: faculty._id,
-      email: faculty.email
-    });
-
     res.status(200).json({
       success: true,
-      token: token,
+      token: signToken(faculty),
       faculty: {
         id: faculty._id,
         name: faculty.name,
@@ -52,17 +49,26 @@ exports.loginFaculty = async (req, res) => {
   }
 };
 
-// Update availability status
+// Update availability status (route is protected by auth middleware)
 exports.updateAvailability = async (req, res) => {
   try {
     const { isAvailable } = req.body;
     const facultyId = req.params.id;
 
+    // A faculty may only change THEIR OWN status
+    if (req.user.id !== facultyId) {
+      return res.status(403).json({ message: 'You can only update your own availability' });
+    }
+
+    if (typeof isAvailable !== 'boolean') {
+      return res.status(400).json({ message: 'isAvailable must be true or false' });
+    }
+
     const faculty = await Faculty.findByIdAndUpdate(
       facultyId,
       { isAvailable },
       { new: true }
-    );
+    ).select('-password');
 
     if (!faculty) {
       return res.status(404).json({ message: 'Faculty not found' });
